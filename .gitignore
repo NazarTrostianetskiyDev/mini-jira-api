@@ -4,3 +4,11 @@
 # .NET build artifacts
 [Bb]in/
 [Oo]bj/
+
+# macOS
+.DS_Store
+
+# Local-only: Claude Code settings and learning notes
+.claude/
+CLAUDE.md
+docs/LEARNING_PROGRESS.md
