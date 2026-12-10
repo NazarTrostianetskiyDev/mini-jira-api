@@ -17,10 +17,19 @@ public sealed class BoardsController : ControllerBase
     }
 
     [HttpGet]
-    public async Task<ActionResult<IReadOnlyList<BoardDto>>> GetAll()
+    public async Task<ActionResult<IReadOnlyList<BoardDto>>> GetAll(CancellationToken cancellationToken)
     {
-        var boards = await _boardService.GetAllAsync();
+        var boards = await _boardService.GetUserBoardsAsync(cancellationToken);
 
         return Ok(boards);
+    }
+
+    [HttpPost]
+    public async Task<ActionResult<Guid>> CreateBoard(CreateBoardRequestDto request,
+        CancellationToken cancellationToken)
+    {
+        var createdBoardId = await _boardService.CreateBoardAsync(request, cancellationToken);
+        
+        return Ok(createdBoardId);
     }
 }

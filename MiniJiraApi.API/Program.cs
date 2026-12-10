@@ -1,8 +1,10 @@
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using MiniJiraApi.API.Authentication;
 using MiniJiraApi.Infrastructure;
 using MiniJiraApi.Infrastructure.Services.Authentication;
 using MiniJiraApi.API.Middleware;
+using MiniJiraApi.Application.Abstractions.Authentication;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -37,8 +39,12 @@ builder.Services
             
             ClockSkew = TimeSpan.Zero
         };
-
+        options.MapInboundClaims = false;
     });
+
+builder.Services.AddHttpContextAccessor();
+
+builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 
 var app = builder.Build();
 
